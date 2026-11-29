@@ -1,0 +1,62 @@
+{
+ "schema": "Margin notes that are NOT shown as text. Only these 3 of the 600 notes are needs_review. Each is a word whose meaning is printed under a neighbouring word, so the word-to-meaning pairing needs a human check. Do not guess it.",
+ "notes": [
+  {
+   "page": 293,
+   "index": 0,
+   "cluster": "293.0",
+   "word": "عِوَجًا",
+   "meaning": "",
+   "rect": [
+    1.0175,
+    0.542,
+    0.1151,
+    0.4613
+   ],
+   "status": "needs_review",
+   "diacritics": "unverified",
+   "review": [
+    "word and meaning belong together with قيما"
+   ],
+   "eye_check": "2026-11-29: still needs a human pairing decision"
+  },
+  {
+   "page": 303,
+   "index": 5,
+   "cluster": "303.0",
+   "word": "رَدْمًا",
+   "meaning": "",
+   "rect": [
+    1.0179,
+    -0.0033,
+    0.1181,
+    1.0027
+   ],
+   "status": "needs_review",
+   "diacritics": "unverified",
+   "review": [
+    "no meaning visible under word; likely meaning belongs to next block (آتوني); recheck"
+   ],
+   "eye_check": "2026-11-29: still needs a human pairing decision"
+  },
+  {
+   "page": 443,
+   "index": 0,
+   "cluster": "443.0",
+   "word": "مَرْقَدِنَا",
+   "meaning": "",
+   "rect": [
+    1.0203,
+    0.7119,
+    0.1094,
+    0.2142
+   ],
+   "status": "needs_review",
+   "diacritics": "unverified",
+   "review": [
+    "word has no meaning of its own; the meaning below belongs to هَذَا"
+   ],
+   "eye_check": "2026-11-29: still needs a human pairing decision"
+  }
+ ]
+}
