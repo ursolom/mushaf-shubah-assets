@@ -33,8 +33,9 @@ const probe = `(() => {
   const errs = [], near = (a, b) => Math.abs(a - b) <= 0.75;
   const cur = document.querySelector('.slide[data-page="' + document.getElementById('page').value + '"] .stage');
   if (!cur) return ['current page slide missing'];
-  const cr = cur.getBoundingClientRect();
-  if (Math.abs((cr.left + cr.width / 2) - innerWidth / 2) > 6) errs.push('current page not centred: ' + Math.round(cr.left + cr.width / 2) + ' vs ' + innerWidth / 2);
+  const cr = cur.getBoundingClientRect(), sr = document.getElementById('slider').getBoundingClientRect();
+  if (Math.abs((cr.left + cr.width / 2) - (sr.left + sr.width / 2)) > 6) errs.push('current page not centred in its slider: ' + Math.round(cr.left + cr.width / 2) + ' vs ' + Math.round(sr.left + sr.width / 2));
+  if (sr.right > innerWidth + 1 || sr.left < -1) errs.push('slider wider than the viewport');
   let boxes = 0;
   for (const slide of document.querySelectorAll('.slide[data-filled]')) {
     const stage = slide.firstChild, img = stage.querySelector('img'), s = stage.getBoundingClientRect(), i = img.getBoundingClientRect();

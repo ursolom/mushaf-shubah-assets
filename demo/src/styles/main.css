@@ -1,6 +1,8 @@
+@import './fonts.css';
 @import './tokens.css';
 @import './base.css';
 @import './header.css';
 @import './page.css';
 @import './picker.css';
 @import './player.css';
+@import './notes.css';

@@ -18,13 +18,17 @@
       <button type="button" role="radio" data-v="small">small</button><button type="button" role="radio" data-v="high">high</button><button type="button" role="radio" data-v="xl">xl</button>
     </div>
     <label class="ayah-l"><span>آية</span> <input id="ayah" placeholder="2:255" aria-label="آية" inputmode="text"></label>
-    <button id="notes-btn" type="button" aria-label="هامش المصحف" title="هامش المصحف" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg></button>
+    <button id="notes-btn" type="button" aria-label="هامش المصحف" aria-pressed="true" title="إظهار/إخفاء هامش المصحف" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg></button>
     <button id="theme" aria-label="الوضع الداكن">&#9790;</button>
     <a id="gh" class="ico" href="https://github.com/ursolom/mushaf-shubah-assets" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub: ursolom/mushaf-shubah-assets"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
   </div>
 </header>
 <main>
   <div id="slider" class="embla" dir="rtl"><div class="embla__container" id="slides"></div></div>
+  <aside id="notes-panel" aria-label="هامش المصحف" hidden>
+    <div class="notes__head"><b>هامش المصحف</b><button type="button" id="notes-hide" class="notes__hide" aria-label="إخفاء الهامش">&times;</button></div>
+    <div class="notes__body" id="notes"></div>
+  </aside>
 </main>
 <footer id="player" class="player">
   <div class="pill" id="page-pill"></div>
@@ -32,12 +36,15 @@
     <button type="button" id="p-fold" class="fold" aria-label="طي المشغل" aria-expanded="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="player__top">
       <div class="player__title"><b id="p-surah"></b><small id="p-sub"></small></div>
-      <button type="button" id="p-rate" class="rate" aria-label="سرعة التشغيل">1x</button>
+      <div class="player__opts">
+        <button type="button" id="p-cont" class="cont" aria-pressed="true" title="متابعة الآيات تلقائياً"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg><span>متابعة</span></button>
+        <button type="button" id="p-rate" class="rate" aria-label="سرعة التشغيل">1x</button>
+      </div>
     </div>
     <div class="player__ctl">
-      <button type="button" id="p-prev" class="skip" aria-label="الآية السابقة"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" id="p-prev" class="skip" aria-label="الآية السابقة"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
       <button type="button" id="p-play" class="play" aria-label="تشغيل"><svg class="i-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
-      <button type="button" id="p-next" class="skip" aria-label="الآية التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button type="button" id="p-next" class="skip" aria-label="الآية التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
     </div>
   </div>
 </footer>

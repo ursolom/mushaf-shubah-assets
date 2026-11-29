@@ -15,8 +15,8 @@ Keywords: مصحف شعبة، رواية شعبة عن عاصم، صور الم�
 
 <p align="center"><img src="docs/hero.webp" alt="Demo of mushaf-shubah-assets, light and dark themes, page 44 with ayah 2:260 highlighted" width="100%"></p>
 
-**EN:** Real screenshots of the included Vite demo (page 44, ayah 2:260 highlighted as one joined block, floating player at the bottom). The margin notes (هامش المصحف) open from the book icon in the header.
-**AR:** لقطات حقيقية من صفحة العرض (Vite) (صفحة ٤٤، الآية ٢:٢٦٠ مظلّلة ككتلة واحدة متصلة) بالوضعين الفاتح والداكن، ومشغّل الصوت في الأسفل. ملاحظات الهامش تُفتح من أيقونة الكتاب في الشريط العلوي.
+**EN:** Real screenshots of the included Vite demo (page 44, ayah 2:260 highlighted as one joined block, floating player at the bottom). The margin notes (هامش المصحف) sit beside the page and can be hidden with the book icon in the header.
+**AR:** لقطات حقيقية من صفحة العرض (Vite) (صفحة ٤٤، الآية ٢:٢٦٠ مظلّلة ككتلة واحدة متصلة) بالوضعين الفاتح والداكن، ومشغّل الصوت في الأسفل. ملاحظات الهامش تظهر بجانب الصفحة ويمكن إخفاؤها بأيقونة الكتاب في الشريط العلوي.
 
 ### Ayah geometry | حدود الآيات
 
@@ -36,8 +36,8 @@ Keywords: مصحف شعبة، رواية شعبة عن عاصم، صور الم�
 
 <p align="center"><img src="docs/mobile.webp" alt="Mobile demo, light and dark, with the margin notes sheet and the surah picker" width="85%"></p>
 
-**EN:** On a narrow screen the page fills the width; the margin notes and the surah/juz pickers open as bottom sheets (`#sheet=1` opens the notes).
-**AR:** على الجوال تملأ الصفحة العرض، وتُفتح ملاحظات الهامش واختيار السورة والجزء كلوحات سفلية (`#sheet=1` لفتح الملاحظات).
+**EN:** On a narrow screen the page fills the width; the surah/juz pickers open as bottom sheets and the margin notes sit below the page (hide them with the book icon).
+**AR:** على الجوال تملأ الصفحة العرض، وتُفتح قوائم اختيار السورة والجزء كلوحات سفلية، وهامش المصحف يظهر تحت الصفحة (يمكن إخفاؤه بأيقونة الكتاب).
 
 ### How a tap becomes a highlighted ayah | كيف تتحول اللمسة إلى آية مظللة
 
@@ -131,7 +131,8 @@ demo/src/slider.js     Embla carousel, hover and tap on the boxes, arrow keys
 demo/src/picker.js     custom popover / bottom-sheet picker (keyboard accessible)
 demo/src/controls.js   surah, juz and tier controls
 demo/src/player.js     floating audio footer      demo/src/audio.js  clip playback
-demo/src/notes.js      margin notes dialog        demo/src/theme.js  light and dark
+demo/src/notes.js      margin notes panel         demo/src/theme.js  light and dark
+demo/src/prefs.js      saved choices (theme, tier, notes, continue-play)
 demo/src/styles/       tokens.css (design tokens) + one file per component
 ```
 

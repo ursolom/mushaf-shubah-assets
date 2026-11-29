@@ -1,5 +1,5 @@
 /* page slider and ayah boxes */
-.embla{overflow:hidden;max-width:580px;margin:0 auto;touch-action:pan-y pinch-zoom}
+.embla{overflow:hidden;flex:0 1 580px;min-width:0;width:100%;max-width:580px;touch-action:pan-y pinch-zoom}
 .embla__container{display:flex;direction:rtl}
 .slide{flex:0 0 100%;min-width:0;padding:0 10px;box-sizing:border-box}
 .stage{position:relative;line-height:0;border-radius:10px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
@@ -11,7 +11,7 @@
 .hl.hv{background:var(--hv-bg);border-color:var(--hv-bd)}
 .hl.on,.hl.on.hv{background:var(--hl-bg);border-color:var(--hl-bd)}
 @media (max-width:700px){
-  .embla{max-width:none}
+  .embla{max-width:none;flex-basis:100%}
   .slide{padding:0 4px}
   .stage{border-radius:8px}
   main{padding-top:6px}
