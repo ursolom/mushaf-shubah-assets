@@ -5,10 +5,10 @@ const REMOTE = 'https://raw.githubusercontent.com/ursolom/mushaf-shubah-assets/m
 const getJson = f => fetch(BASE + f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
 
 export async function loadData() {
-  const [geo, notes, surahs, juz, , timings] = await Promise.all([
+  const [geo, notes, surahs, juz, manifest, timings] = await Promise.all([
     getJson('data/ayah_geometry.json'), getJson('data/margin_notes.json'), getJson('data/surahs.json'),
     getJson('data/juz.json'), getJson('manifest.json'), getJson('data/ayah_timings_deeban.json')]);
-  Object.assign(data, { geo: geo.pages, notes: notes.pages, surahs, juz: juz.juz, timings });
+  Object.assign(data, { geo: geo.pages, notes: notes.pages, surahs, juz: juz.juz, timings, sizes: manifest.tiers.small.pages });
 }
 
 /** In dev everything is local. A production build ships the small tier; high and xl come from GitHub raw. */
