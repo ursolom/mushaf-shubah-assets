@@ -15,8 +15,8 @@ Keywords: مصحف شعبة، رواية شعبة عن عاصم، صور الم�
 
 <p align="center"><img src="docs/hero.webp" alt="Demo of mushaf-shubah-assets, light and dark themes, page 44 with ayah 2:260 highlighted" width="100%"></p>
 
-**EN:** Real screenshots of the included `demo/index.html` (page 44, ayah 2:260 highlighted). The margin notes panel (هامش المصحف) sits next to the page.
-**AR:** لقطات حقيقية من صفحة العرض `demo/index.html` (صفحة ٤٤، الآية ٢:٢٦٠ مظلّلة) بالوضعين الفاتح والداكن، ولوحة هامش المصحف بجانب الصفحة.
+**EN:** Real screenshots of the included Vite demo (page 44, ayah 2:260 highlighted as one joined block, floating player at the bottom). The margin notes (هامش المصحف) open from the book icon in the header.
+**AR:** لقطات حقيقية من صفحة العرض (Vite) (صفحة ٤٤، الآية ٢:٢٦٠ مظلّلة ككتلة واحدة متصلة) بالوضعين الفاتح والداكن، ومشغّل الصوت في الأسفل. ملاحظات الهامش تُفتح من أيقونة الكتاب في الشريط العلوي.
 
 ### Ayah geometry | حدود الآيات
 
@@ -34,10 +34,10 @@ Keywords: مصحف شعبة، رواية شعبة عن عاصم، صور الم�
 
 ### Mobile and margin notes | الجوال وهامش المصحف
 
-<p align="center"><img src="docs/mobile.webp" alt="Mobile demo with the margin notes bottom sheet, light and dark" width="70%"></p>
+<p align="center"><img src="docs/mobile.webp" alt="Mobile demo, light and dark, with the margin notes sheet and the surah picker" width="85%"></p>
 
-**EN:** On a narrow screen the page fills the width and the margin notes open as a bottom sheet (`#sheet=1` opens it).
-**AR:** على الجوال تملأ الصفحة العرض وتُفتح ملاحظات الهامش كلوحة سفلية (`#sheet=1` لفتحها).
+**EN:** On a narrow screen the page fills the width; the margin notes and the surah/juz pickers open as bottom sheets (`#sheet=1` opens the notes).
+**AR:** على الجوال تملأ الصفحة العرض، وتُفتح ملاحظات الهامش واختيار السورة والجزء كلوحات سفلية (`#sheet=1` لفتح الملاحظات).
 
 ### How a tap becomes a highlighted ayah | كيف تتحول اللمسة إلى آية مظللة
 
@@ -86,7 +86,7 @@ data/ayah_timings_deeban.json           optional: ayah start/end in ms for one r
 manifest.json                           per tier: bytes, sha256, width, height of every image
 SHA256SUMS                              sha256 of every file in the repo
 demo/                                   Vite demo (index.html + src/ modules + styles/)
-test/                                   vitest tests for the demo's geometry logic
+test/, scripts/check-layout.mjs         vitest unit tests; headless-Chrome layout check
 package.json, vite.config.js, vercel.json   demo build and deploy config
 docs/*.webp                             screenshots used in this README (not part of the data)
 LLM.md                                  instructions and ready prompts for an AI assistant
@@ -106,6 +106,7 @@ npm run dev        # http://localhost:5173/demo/ (reads data/ and images/ straig
 npm run build      # writes dist/ (see below)
 npm run preview    # serves dist/
 npm test           # vitest: geometry and lookup logic
+npm run check:layout   # after a build: headless Chrome resizes/rotates/swipes and checks every ayah box sits on the rendered page image
 ```
 Needs Node 20.19 or newer. URL hash options: `#p=44&t=high&a=2:260` (page, tier, ayah `surah:ayah`), `#d=1` for dark.
 The demo: pages are slides in a swipe carousel (Embla, RTL like a mushaf; only the current page and its neighbours are loaded), hover or tap marks the whole ayah as one joined block,
@@ -125,7 +126,7 @@ demo/src/state.js      shared state and loaded data
 demo/src/data.js       fetch JSON, image URLs per tier
 demo/src/geometry.js   pure logic: join line boxes, find ayah page, reading order (tested)
 demo/src/text.js       Arabic digits and search normalisation (tested)
-demo/src/render.js     lazy page slides, ayah boxes, selected and hover state
+demo/src/render.js     lazy page slides, ayah boxes (children of the image's own .stage), selected and hover state
 demo/src/slider.js     Embla carousel, hover and tap on the boxes, arrow keys
 demo/src/picker.js     custom popover / bottom-sheet picker (keyboard accessible)
 demo/src/controls.js   surah, juz and tier controls
