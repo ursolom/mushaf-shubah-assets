@@ -19,13 +19,18 @@ export function playAyah(s, a) {
 }
 
 export function pause() { audio.pause(); }
-export function resume() { if (current) audio.play(); }
+export function resume() { if (current) audio.play().catch(e => listener({ playing: false, error: 'تعذر التشغيل: ' + e.name })); }
 export const hasClip = () => current !== null;
 
 export function cycleSpeed() { speed = (speed + 1) % SPEEDS.length; audio.playbackRate = SPEEDS[speed]; return SPEEDS[speed]; }
 
-audio.onplay = () => listener({ playing: true });
+const finish = () => { audio.pause(); current = null; listener({ playing: false, ended: true }); };
+// timeupdate only fires about every 250 ms, which lets the clip run into the next ayah; check every frame while playing.
+const tick = () => { if (audio.paused) return; if (current && audio.currentTime >= current.end - 0.02 * audio.playbackRate) finish(); else requestAnimationFrame(tick); };
+audio.onplay = () => { listener({ playing: true }); requestAnimationFrame(tick); };
+// Offline or a bad response: say so, and forget the broken source so the next press loads it again.
+audio.onerror = () => { current = null; loadedSurah = null; listener({ playing: false, error: navigator.onLine ? 'تعذر تحميل الصوت' : 'لا يوجد اتصال بالإنترنت، تعذر تحميل الصوت' }); };
 audio.onpause = () => listener({ playing: false });
 audio.ontimeupdate = () => {
-  if (current && audio.currentTime >= current.end) { audio.pause(); current = null; listener({ playing: false, ended: true }); }
+  if (current && audio.currentTime >= current.end) finish();
 };
