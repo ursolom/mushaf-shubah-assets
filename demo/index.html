@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quran media core demo</title>
 <style>
-  :root{--bg:#f4f1e6;--fg:#1d2b22;--bar:#1d4d36;--accent:#1d4d36;--g-top:rgba(255,255,255,.80);--g-bot:rgba(46,139,87,.10);--g-r1:rgba(255,255,255,.95);--g-r2:rgba(46,139,87,.45);--page-filter:none}
+  :root{--bg:#f4f1e6;--fg:#1d2b22;--bar:#1d4d36;--accent:#1d4d36;--g-top:rgba(255,255,255,.80);--g-bot:rgba(46,139,87,.10);--g-r1:rgba(255,255,255,.95);--g-r2:rgba(46,139,87,.45);--page-filter:none;--hl-bg:rgba(224,168,0,.15);--hl-bd:rgba(176,125,0,.38);--hv-bg:rgba(46,139,87,.09);--hv-bd:rgba(46,139,87,.30)}
   .dark{--bg:#161a17;--fg:#e6e2d3;--bar:#1c231f;--accent:#8fc9a5;--g-top:rgba(52,128,84,.55);--g-bot:rgba(20,64,42,.50);--g-r1:rgba(170,225,190,.60);--g-r2:rgba(60,140,95,.35);
-        --page-filter:url(#appdark)}
+        --page-filter:url(#appdark);--hl-bg:rgba(240,200,90,.13);--hl-bd:rgba(240,200,90,.38);--hv-bg:rgba(143,201,165,.10);--hv-bd:rgba(143,201,165,.32)}
   body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg)}
   header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--bar);color:#fff}
   /* header controls: one look for select, input and button, light and dark, RTL aware */
@@ -30,9 +30,9 @@
   main{display:flex;justify-content:center;padding:12px}
   #stage{position:relative;width:min(92vw,560px);line-height:0;box-shadow:0 2px 12px #0003}
   #stage img{width:100%;display:block;filter:var(--page-filter)}
-  .hl{position:absolute;background:transparent;border:1px solid transparent;border-radius:3px;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  @media (hover:hover){.hl:hover{background:#2e8b5738;border-color:#2e8b5799}}
-  .hl.on,.hl.on:hover{background:#e0a80066;border-color:#b07d00}
+  .hl{position:absolute;background:transparent;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background-color .15s,border-color .15s;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  @media (hover:hover){.hl:hover{background:var(--hv-bg);border-color:var(--hv-bd)}}
+  .hl.on,.hl.on:hover{background:var(--hl-bg);border-color:var(--hl-bd)}
   /* margin-notes panel: glass card docked beside the page (below it on narrow screens), collapsible; never over the text */
   main{flex-wrap:wrap;gap:16px;align-items:flex-start}
   #panel{width:min(92vw,260px);line-height:1.5;display:flex;flex-direction:column;gap:8px}
