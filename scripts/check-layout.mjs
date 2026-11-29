@@ -76,6 +76,16 @@ for (const [page, key] of [[1, '1:7'], [2, '2:10'], [44, '2:262'], [45, '2:265']
 await load('#p=1&a=1:7&d=1', 390, 844, true);
 await step('p1 mobile 390x844');
 await viewport(844, 390, true); await step('p1 mobile rotated 844x390');
+// compact player: slim row (<= 72 px tall, no page pill), and folding leaves only the play button
+const pbox = () => evaluate('(() => { const r = document.querySelector(".player__card").getBoundingClientRect(); return JSON.stringify([r.width, r.height, r.bottom <= innerHeight, getComputedStyle(document.getElementById("page-pill")).display]); })()').then(JSON.parse);
+let [pw, ph, inView, pill] = await pbox();
+if (ph > 72 || !inView || pill !== 'none') { failed++; console.log('FAIL compact player', { ph, inView, pill }); } else console.log('ok   compact player is one slim row', Math.round(ph) + 'px');
+await evaluate('document.getElementById("p-fold").click()'); await sleep(200);
+const [fw] = await pbox();
+if (!(fw < pw / 2)) { failed++; console.log('FAIL fold did not shrink the player', fw, pw); } else console.log('ok   folded player is small', Math.round(fw) + 'px');
+if (SHOTS) fs.writeFileSync(path.join(SHOTS, 'compact_folded.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64'));
+await evaluate('document.getElementById("p-fold").click()'); await sleep(200);
+if (SHOTS) fs.writeFileSync(path.join(SHOTS, 'compact_open.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64'));
 await viewport(390, 844, true); await step('p1 mobile back 390x844');
 const touch = (type, x, y) => send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });

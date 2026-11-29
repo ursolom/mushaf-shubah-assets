@@ -20,6 +20,10 @@ export function initPlayer(select) {
   };
   $('p-prev').onclick = () => step(-1);
   $('p-next').onclick = () => step(1);
+  $('p-fold').onclick = () => {
+    const folded = $('player').classList.toggle('folded');
+    $('p-fold').setAttribute('aria-expanded', !folded); $('p-fold').setAttribute('aria-label', folded ? 'فتح المشغل' : 'طي المشغل');
+  };
   $('p-rate').onclick = () => { $('p-rate').textContent = cycleSpeed() + 'x'; };
 
   onAudioState(({ playing, error }) => {

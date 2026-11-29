@@ -17,3 +17,23 @@
 .play:active{transform:scale(.96)}
 .play .i-pause,.play.is-playing .i-play{display:none}
 .play.is-playing .i-pause{display:block}
+.fold{display:none;width:34px;height:34px;border-radius:50% !important;place-items:center;opacity:.8;flex:none}
+.player.folded .fold svg{transform:rotate(180deg)}
+/* compact mode (short viewports, e.g. a phone in landscape): one slim row, foldable to just the play button */
+@media (max-height:500px){
+  main{padding-bottom:84px}
+  .pill{display:none}
+  .player__card{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;width:min(94vw,520px)}
+  .fold{display:grid}
+  .player__top{order:3;flex:1;min-width:0;gap:8px}
+  .player__title{flex:1}
+  .player__title b{font-size:15px}
+  .player__title small{display:none}
+  .player__ctl{order:2;margin:0;gap:4px}
+  .skip{width:36px;height:36px}
+  .play{width:42px;height:42px}
+  .play svg{width:22px;height:22px}
+  .rate{height:28px;min-width:44px}
+  .player.folded .player__card{width:auto}
+  .player.folded .player__top,.player.folded .skip{display:none}
+}
