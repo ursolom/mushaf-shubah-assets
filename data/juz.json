@@ -1,0 +1,155 @@
+{
+ "schema": "juz -> first page that carries that juz in its header (from the page scan). A juz can start in the middle of that page; the ayah where it starts is not in this file.",
+ "juz": [
+  {
+   "juz": 1,
+   "first_page": 1,
+   "last_page": 21
+  },
+  {
+   "juz": 2,
+   "first_page": 22,
+   "last_page": 41
+  },
+  {
+   "juz": 3,
+   "first_page": 42,
+   "last_page": 61
+  },
+  {
+   "juz": 4,
+   "first_page": 62,
+   "last_page": 81
+  },
+  {
+   "juz": 5,
+   "first_page": 82,
+   "last_page": 101
+  },
+  {
+   "juz": 6,
+   "first_page": 102,
+   "last_page": 121
+  },
+  {
+   "juz": 7,
+   "first_page": 122,
+   "last_page": 141
+  },
+  {
+   "juz": 8,
+   "first_page": 142,
+   "last_page": 161
+  },
+  {
+   "juz": 9,
+   "first_page": 162,
+   "last_page": 181
+  },
+  {
+   "juz": 10,
+   "first_page": 182,
+   "last_page": 201
+  },
+  {
+   "juz": 11,
+   "first_page": 202,
+   "last_page": 221
+  },
+  {
+   "juz": 12,
+   "first_page": 222,
+   "last_page": 241
+  },
+  {
+   "juz": 13,
+   "first_page": 242,
+   "last_page": 261
+  },
+  {
+   "juz": 14,
+   "first_page": 262,
+   "last_page": 281
+  },
+  {
+   "juz": 15,
+   "first_page": 282,
+   "last_page": 301
+  },
+  {
+   "juz": 16,
+   "first_page": 302,
+   "last_page": 321
+  },
+  {
+   "juz": 17,
+   "first_page": 322,
+   "last_page": 341
+  },
+  {
+   "juz": 18,
+   "first_page": 342,
+   "last_page": 361
+  },
+  {
+   "juz": 19,
+   "first_page": 362,
+   "last_page": 381
+  },
+  {
+   "juz": 20,
+   "first_page": 382,
+   "last_page": 401
+  },
+  {
+   "juz": 21,
+   "first_page": 402,
+   "last_page": 421
+  },
+  {
+   "juz": 22,
+   "first_page": 422,
+   "last_page": 441
+  },
+  {
+   "juz": 23,
+   "first_page": 442,
+   "last_page": 461
+  },
+  {
+   "juz": 24,
+   "first_page": 462,
+   "last_page": 481
+  },
+  {
+   "juz": 25,
+   "first_page": 482,
+   "last_page": 501
+  },
+  {
+   "juz": 26,
+   "first_page": 502,
+   "last_page": 521
+  },
+  {
+   "juz": 27,
+   "first_page": 522,
+   "last_page": 541
+  },
+  {
+   "juz": 28,
+   "first_page": 542,
+   "last_page": 561
+  },
+  {
+   "juz": 29,
+   "first_page": 562,
+   "last_page": 581
+  },
+  {
+   "juz": 30,
+   "first_page": 582,
+   "last_page": 604
+  }
+ ]
+}
