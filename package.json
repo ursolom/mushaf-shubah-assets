@@ -1,0 +1,23 @@
+{
+  "name": "mushaf-shubah-assets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mushaf Shu'bah (Asim, Shu'bah) page images, ayah geometry and margin notes, with a small Vite demo.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --open /demo/",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "embla-carousel": "^8.6.0"
+  }
+}
