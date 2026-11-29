@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quran media core demo</title>
+<style>
+  :root{--bg:#f4f1e6;--fg:#1d2b22;--bar:#1d4d36;--accent:#1d4d36;--g-top:rgba(255,255,255,.80);--g-bot:rgba(46,139,87,.10);--g-r1:rgba(255,255,255,.95);--g-r2:rgba(46,139,87,.45);--page-filter:none}
+  .dark{--bg:#161a17;--fg:#e6e2d3;--bar:#1c231f;--accent:#8fc9a5;--g-top:rgba(52,128,84,.55);--g-bot:rgba(20,64,42,.50);--g-r1:rgba(170,225,190,.60);--g-r2:rgba(60,140,95,.35);
+        --page-filter:url(#appdark)}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+  header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--bar);color:#fff}
+  header select,header input,header button{font:inherit;padding:4px 6px;border-radius:6px;border:0}
+  header input{width:70px}
+  main{display:flex;justify-content:center;padding:12px}
+  #stage{position:relative;width:min(92vw,560px);line-height:0;box-shadow:0 2px 12px #0003}
+  #stage img{width:100%;display:block;filter:var(--page-filter)}
+  .hl{position:absolute;background:transparent;border:1px solid transparent;border-radius:3px;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  @media (hover:hover){.hl:hover{background:#2e8b5738;border-color:#2e8b5799}}
+  .hl.on,.hl.on:hover{background:#e0a80066;border-color:#b07d00}
+  /* margin-notes panel: glass card docked beside the page (below it on narrow screens), collapsible; never over the text */
+  main{flex-wrap:wrap;gap:16px;align-items:flex-start}
+  #panel{width:min(92vw,260px);line-height:1.5;display:flex;flex-direction:column;gap:8px}
+  .glass{border:1px solid transparent;border-radius:14px;box-shadow:0 1px 4px #0002;background:linear-gradient(180deg,var(--g-top),var(--g-bot)) padding-box,linear-gradient(135deg,var(--g-r1),var(--g-r2)) border-box}
+  #tab{align-self:flex-start;display:flex;align-items:center;gap:6px;padding:6px 12px;cursor:pointer;color:var(--accent);font-size:13px}
+  #notesbox{padding:10px 12px;max-height:60vh;overflow:auto;font-size:13px;color:var(--fg)}
+  #notesbox h3{margin:0 0 6px;font-size:12px;opacity:.75}
+  #notes div{margin-bottom:8px}
+  #notes b{color:var(--accent);font-size:16px}
+  #notes small{color:#c0574a}
+  #info{position:absolute;right:0;left:0;bottom:-24px;font-size:12px;color:var(--fg);opacity:.7;line-height:1.4;text-align:center}
+  #stage{margin-bottom:30px;touch-action:pan-y}
+  #audiobar{position:absolute;left:0;right:0;bottom:-44px;text-align:center;font-size:12px;color:var(--fg);line-height:1.4}
+
+  /* mobile first: page fills the width, controls are big, notes become a bottom sheet */
+  header{position:sticky;top:0;z-index:6;gap:6px}
+  header select,header input,header button{font-size:16px;min-height:40px;min-width:40px}
+  header input#ayah{width:84px}
+  @media (max-width:700px){
+    main{padding:0;gap:0;display:block}
+    #stage{width:100vw;margin:0 0 120px;box-shadow:none}
+    #info{position:static;padding:6px 8px;bottom:auto}
+    #audiobar{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:7;pointer-events:none;font-size:13px}
+    #panel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;z-index:8;flex-direction:column-reverse}
+    #tab{align-self:stretch;justify-content:center;min-height:48px;background-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+    #notesbox{max-height:34vh;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:15px}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="appdark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.4181 -1.0457 -0.1168 0 0.8118  -0.2969 -0.3008 -0.1118 0 0.7961  -0.2751 -0.9270 0.6157 0 0.7333  0 0 0 1 0"/></filter></svg>
+<header>
+  <label>الصفحة <input id="page" type="number" min="1" max="604" value="1"></label>
+  <button id="prev">&rarr;</button><button id="next">&larr;</button>
+  <select id="surah"></select>
+  <select id="juz"></select>
+  <select id="tier"><option>small</option><option>high</option><option>xl</option></select>
+  <label>آية <input id="ayah" placeholder="2:255"></label>
+  <button id="theme">&#9790;</button>
+</header>
+<main>
+  <div id="stage"><img id="img" alt="page">
+    <div id="info"></div>
+    <div id="audiobar"></div>
+  </div>
+  <div id="panel">
+      <div id="tab" class="glass" title="هامش المصحف"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg><span>هامش المصحف</span></div>
+      <div id="notesbox" class="glass"><div id="notes"></div></div>
+    </div>
+</main>
+<script>
+// Plain JS, no build. Serve the repo root over http (see README), then open /demo/index.html.
+// Optional URL hash: #p=44&t=high&a=2:255
+const R = '../';
+const $ = id => document.getElementById(id);
+const S = {page: 1, tier: 'small', sel: null};
+const D = {};
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+async function load() {
+  const j = f => fetch(R + f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
+  [D.geo, D.notes, D.surahs, D.juz, D.manifest, D.tim] = await Promise.all([
+    j('data/ayah_geometry.json'), j('data/margin_notes.json'), j('data/surahs.json'), j('data/juz.json'), j('manifest.json'), j('data/ayah_timings_deeban.json')]);
+  D.geo = D.geo.pages; D.notes = D.notes.pages;
+  $('surah').innerHTML = D.surahs.map(s => `<option value="${s.p}">${s.n}. ${s.name}</option>`).join('');
+  $('juz').innerHTML = D.juz.juz.map(x => `<option value="${x.first_page}">جزء ${AR(x.juz)}</option>`).join('');
+  if (matchMedia('(max-width:700px)').matches && !location.hash.includes('sheet=1')) $('notesbox').style.display = 'none';
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('d') === '1' || (!h.has('d') && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  if (h.get('t')) S.tier = h.get('t');
+  if (h.get('p')) S.page = +h.get('p');
+  $('tier').value = S.tier;
+  show(S.page, h.get('a'));
+  if (h.get('play')) { const [ps, pa] = h.get('play').split(':').map(Number); playAyah(ps, pa); }
+}
+
+function show(p, ayahKey) {
+  S.page = Math.min(604, Math.max(1, p | 0 || 1));
+  $('page').value = S.page;
+  const pad = String(S.page).padStart(3, '0');
+  const img = $('img');
+  img.src = `${R}images/${S.tier}/p_${pad}.webp`;
+  document.querySelectorAll('.hl').forEach(e => e.remove());
+  const g = D.geo[S.page];
+  const sel = ayahKey || S.sel;
+  S.sel = null;
+  if (g) g.ayahs.forEach(a => a.segs.forEach(([x0, y0, x1, y1]) => {
+    const d = document.createElement('div');
+    d.className = 'hl' + (sel === a.s + ':' + a.a ? ' on' : '');
+    d.dataset.k = a.s + ':' + a.a;
+    d.title = a.s + ':' + a.a;
+    Object.assign(d.style, {left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%'});
+    d.onclick = () => { if (moved) return; S.sel = d.dataset.k; $('ayah').value = d.dataset.k; paint(); playAyah(a.s, a.a); };
+    $('stage').appendChild(d);
+  }));
+  if (sel) S.sel = sel;
+  const n = D.notes[S.page] || {notes: []};
+  const ok = n.notes.filter(x => x.status === 'reads_agree');
+  const hidden = n.notes.length - ok.length;
+  $('info').textContent = `صفحة ${AR(S.page)} · جزء ${AR(n.juz || '')} · حالة الهندسة: ${g ? g.status : '-'} · آيات: ${g ? g.ayahs.length : 0}`;
+  $('notes').innerHTML = ok.map(x => `<div>${x.word ? `<b>${x.word}</b><br>` : ''}${x.meaning}</div>`).join('')
+    + (hidden ? `<div><small>${hidden} ملاحظة تحتاج مراجعة (غير معروضة)</small></div>` : '')
+    + (!n.notes.length ? '<div>لا توجد ملاحظات في هذه الصفحة</div>' : '');
+  $('panel').style.display = n.notes.length ? '' : 'none';
+  const sv=D.surahs.filter(x=>x.p<=S.page).pop();if(sv)$('surah').value=sv.p;
+  const jv=D.juz.juz.filter(x=>x.first_page<=S.page).pop();if(jv)$('juz').value=jv.first_page;
+  paint();
+}
+function paint() {
+  document.querySelectorAll('.hl').forEach(e => e.classList.toggle('on', e.dataset.k === S.sel));
+}
+
+// ---- audio: Deeban (Shu'bah), whole-surah mp3 streamed from mp3quran, clipped per ayah with data/ayah_timings_deeban.json ([start_ms,end_ms] per ayah)
+const AUD = new Audio(); AUD.preload = 'auto';
+const surahUrl = s => `https://cdn.mp3quran.net/audio/ahmad-deeban/r2/${String(s).padStart(3, '0')}.mp3`;
+let cur = null;
+function playAyah(s, a) {
+  const t = (D.tim[s] || [])[a - 1]; if (!t) { $('audiobar').textContent = 'لا يوجد توقيت لهذه الآية'; return; }
+  cur = {s, a, start: t[0] / 1000, end: t[1] / 1000};
+  const go = () => { AUD.currentTime = cur.start; AUD.play().catch(e => { $('audiobar').textContent = 'تعذر التشغيل: ' + e.name; }); };
+  if (AUD.dataset_s !== s) { AUD.dataset_s = s; AUD.src = surahUrl(s); AUD.addEventListener('loadedmetadata', go, {once: true}); AUD.load(); } else go();
+  $('audiobar').textContent = `الشيخ أحمد ديبان · ${s}:${a}`;
+}
+AUD.ontimeupdate = () => { if (cur && AUD.currentTime >= cur.end) { AUD.pause(); $('audiobar').textContent = `انتهت ${cur.s}:${cur.a}`; cur = null; } else if (cur) $('audiobar').textContent = `الشيخ أحمد ديبان · ${cur.s}:${cur.a} · ${(AUD.currentTime - cur.start).toFixed(1)}s`; };
+// ---- swipe between pages (RTL book: finger moves left = next page); a drag longer than 10 px is not a tap
+let sx = null, sy = 0, moved = false;
+const stage = $('stage');
+stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; moved = false; });
+stage.addEventListener('pointermove', e => { if (sx !== null && Math.abs(e.clientX - sx) > 10) moved = true; });
+stage.addEventListener('pointerup', e => {
+  setTimeout(() => { moved = false; }, 0);
+  if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(S.page + (dx < 0 ? 1 : -1));
+});
+$('page').onchange = () => show(+$('page').value);
+$('tab').onclick = () => { const b = $('notesbox'); b.style.display = b.style.display === 'none' ? '' : 'none'; };
+$('theme').onclick = () => document.documentElement.classList.toggle('dark');
+$('prev').onclick = () => show(S.page - 1);
+$('next').onclick = () => show(S.page + 1);
+$('surah').onchange = () => show(+$('surah').value);
+$('juz').onchange = () => show(+$('juz').value);
+$('tier').onchange = () => { S.tier = $('tier').value; show(S.page); };
+$('ayah').onchange = () => {
+  const k = $('ayah').value.trim();
+  const p = Object.keys(D.geo).find(p => D.geo[p].ayahs.some(a => a.s + ':' + a.a === k));
+  if (p) show(+p, k);
+};
+load().catch(e => { $('info').textContent = 'load error: ' + e.message; });
+</script>
+</body>
+</html>
