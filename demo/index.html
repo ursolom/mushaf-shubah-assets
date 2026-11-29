@@ -31,8 +31,9 @@
   #stage{position:relative;width:min(92vw,560px);line-height:0;box-shadow:0 2px 12px #0003}
   #stage img{width:100%;display:block;filter:var(--page-filter)}
   .hl{position:absolute;background:transparent;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background-color .15s,border-color .15s;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  @media (hover:hover){.hl:hover{background:var(--hv-bg);border-color:var(--hv-bd)}}
-  .hl.on,.hl.on:hover{background:var(--hl-bg);border-color:var(--hl-bd)}
+  /* hover marks every seg of the ayah (class .hv is set on all segs with the same key by JS) */
+  .hl.hv{background:var(--hv-bg);border-color:var(--hv-bd)}
+  .hl.on,.hl.on.hv{background:var(--hl-bg);border-color:var(--hl-bd)}
   /* margin-notes panel: glass card docked beside the page (below it on narrow screens), collapsible; never over the text */
   main{flex-wrap:wrap;gap:16px;align-items:flex-start}
   #panel{width:min(92vw,260px);line-height:1.5;display:flex;flex-direction:column;gap:8px}
@@ -145,6 +146,11 @@ function show(p, ayahKey) {
   const jv=D.juz.juz.filter(x=>x.first_page<=S.page).pop();if(jv)$('juz').value=jv.first_page;
   paint();
 }
+// hover (mouse only): mark all segs of the same ayah, not just the one under the pointer
+const hv = k => document.querySelectorAll('.hl').forEach(e => e.classList.toggle('hv', e.dataset.k === k));
+$('stage').addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.target.classList.contains('hl')) hv(e.target.dataset.k); });
+$('stage').addEventListener('pointerleave', () => hv(null));
+$('stage').addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && e.target.classList.contains('hl') && !(e.relatedTarget && e.relatedTarget.classList && e.relatedTarget.classList.contains('hl') && e.relatedTarget.dataset.k === e.target.dataset.k)) hv(null); });
 function paint() {
   document.querySelectorAll('.hl').forEach(e => e.classList.toggle('on', e.dataset.k === S.sel));
 }
