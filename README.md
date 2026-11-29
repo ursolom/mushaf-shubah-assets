@@ -34,7 +34,7 @@ Keywords: مصحف شعبة، رواية شعبة عن عاصم، صور الم�
 
 ### Mobile and margin notes | الجوال وهامش المصحف
 
-<p align="center"><img src="docs/mobile.webp" alt="Mobile demo, light and dark, with the margin notes sheet and the surah picker" width="85%"></p>
+<p align="center"><img src="docs/mobile.webp" alt="Mobile demo, light and dark, with the margin notes panel and the surah picker" width="85%"></p>
 
 **EN:** On a narrow screen the page fills the width; the surah/juz pickers open as bottom sheets and the margin notes sit below the page (hide them with the book icon).
 **AR:** على الجوال تملأ الصفحة العرض، وتُفتح قوائم اختيار السورة والجزء كلوحات سفلية، وهامش المصحف يظهر تحت الصفحة (يمكن إخفاؤه بأيقونة الكتاب).
