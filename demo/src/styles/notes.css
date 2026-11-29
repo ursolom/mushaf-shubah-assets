@@ -1,0 +1,16 @@
+/* margin notes panel: beside the page on wide screens, below it on narrow ones; hidden with body.notes-hidden */
+#notes-panel{flex:0 0 300px;box-sizing:border-box;position:sticky;top:72px;max-height:calc(100vh - 150px);display:flex;flex-direction:column;overflow:hidden;border-radius:var(--radius);border:1px solid var(--surface-bd);background:var(--surface);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#notes-panel[hidden],body.notes-hidden #notes-panel{display:none}
+.notes__head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px;color:var(--accent)}
+.notes__hide{border:0;background:transparent;color:var(--mute);font-size:24px;line-height:1;cursor:pointer;padding:0 4px}
+.notes__body{overflow:auto;padding:4px 14px 14px;font-family:var(--font-read);font-size:16px;line-height:1.9}
+.note{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px solid var(--surface-bd)}
+.note:last-child{border-bottom:0}
+.note b{color:var(--accent);font-size:19px}
+.note small{color:#c0574a;font-family:var(--font-ui);font-size:12px}
+@media (max-width:960px){
+  #notes-panel{flex:1 1 100%;max-width:580px;position:static;max-height:none;margin:0 10px}
+}
+@media (max-width:700px){
+  #notes-panel{margin:0 4px}
+}
