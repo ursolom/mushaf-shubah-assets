@@ -10,8 +10,23 @@
         --page-filter:url(#appdark)}
   body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg)}
   header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--bar);color:#fff}
-  header select,header input,header button{font:inherit;padding:4px 6px;border-radius:6px;border:0}
-  header input{width:70px}
+  /* header controls: one look for select, input and button, light and dark, RTL aware */
+  header{--ctl-bg:rgba(255,255,255,.10);--ctl-bd:rgba(255,255,255,.22);--ctl-bg-h:rgba(255,255,255,.18);--ctl-fg:#fff;--ring:#b9e3c8}
+  header label{display:flex;align-items:center;gap:8px;font-size:14px;opacity:.9;white-space:nowrap}
+  header select,header input,header button{font:inherit;font-size:15px;height:40px;box-sizing:border-box;color:var(--ctl-fg);background-color:var(--ctl-bg);border:1px solid var(--ctl-bd);border-radius:10px;padding:0 12px;margin:0;transition:background-color .15s,border-color .15s,box-shadow .15s}
+  header select:hover,header input:hover,header button:hover{background-color:var(--ctl-bg-h)}
+  header select:focus-visible,header input:focus-visible,header button:focus-visible{outline:0;border-color:var(--ring);box-shadow:0 0 0 3px #b9e3c855}
+  header select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-inline:12px 34px;max-width:100%;text-overflow:ellipsis;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:left 12px center;background-size:12px 8px}
+  header select option{background:#fff;color:#1d2b22}
+  .dark header select option{background:#1c231f;color:#e6e2d3}
+  header input{text-align:center;width:72px;-moz-appearance:textfield;appearance:textfield}
+  header input::placeholder{color:#ffffff88}
+  header input::-webkit-outer-spin-button,header input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  header button{cursor:pointer;min-width:40px;padding:0 10px;line-height:1}
+  header button:active{background-color:var(--ctl-bg-h);transform:translateY(1px)}
+  header .grp{display:flex;align-items:center;gap:6px}
   main{display:flex;justify-content:center;padding:12px}
   #stage{position:relative;width:min(92vw,560px);line-height:0;box-shadow:0 2px 12px #0003}
   #stage img{width:100%;display:block;filter:var(--page-filter)}
@@ -34,9 +49,13 @@
 
   /* mobile first: page fills the width, controls are big, notes become a bottom sheet */
   header{position:sticky;top:0;z-index:6;gap:6px}
-  header select,header input,header button{font-size:16px;min-height:40px;min-width:40px}
   header input#ayah{width:84px}
   @media (max-width:700px){
+    header{padding:10px 12px;gap:8px}
+    header .nav{flex:1 1 100%;justify-content:space-between}
+    header select#surah{flex:1 1 55%;min-width:0}header select#juz{flex:1 1 35%;min-width:0}
+    header .tools{flex:1 1 100%;justify-content:space-between}
+    header input,header select,header button{font-size:16px}
     main{padding:0;gap:0;display:block}
     #stage{width:100vw;margin:0 0 120px;box-shadow:none}
     #info{position:static;padding:6px 8px;bottom:auto}
@@ -50,13 +69,13 @@
 <body>
 <svg width="0" height="0" style="position:absolute"><filter id="appdark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.4181 -1.0457 -0.1168 0 0.8118  -0.2969 -0.3008 -0.1118 0 0.7961  -0.2751 -0.9270 0.6157 0 0.7333  0 0 0 1 0"/></filter></svg>
 <header>
-  <label>الصفحة <input id="page" type="number" min="1" max="604" value="1"></label>
-  <button id="prev">&rarr;</button><button id="next">&larr;</button>
-  <select id="surah"></select>
-  <select id="juz"></select>
-  <select id="tier"><option>small</option><option>high</option><option>xl</option></select>
+  <div class="grp nav"><label>الصفحة <input id="page" type="number" min="1" max="604" value="1" inputmode="numeric"></label>
+  <span class="grp"><button id="prev" aria-label="السابقة">&rarr;</button><button id="next" aria-label="التالية">&larr;</button></span></div>
+  <select id="surah" aria-label="السورة"></select>
+  <select id="juz" aria-label="الجزء"></select>
+  <div class="grp tools"><select id="tier" aria-label="الجودة"><option>small</option><option>high</option><option>xl</option></select>
   <label>آية <input id="ayah" placeholder="2:255"></label>
-  <button id="theme">&#9790;</button>
+  <button id="theme" aria-label="الوضع الداكن">&#9790;</button></div>
 </header>
 <main>
   <div id="stage"><img id="img" alt="page">
