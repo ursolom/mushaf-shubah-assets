@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quran media core demo</title>
+<title>مصحف شعبة | Mushaf Shu'bah demo</title>
+<meta name="description" content="Demo of mushaf-shubah-assets: 604 Quran page images (Shu'bah) with ayah highlighting, margin notes and audio. عرض صور مصحف شعبة مع تظليل الآيات والهامش والصوت.">
+<script>
+// Start the first page image early (small tier only), before the data files finish loading.
+(function(){try{var m=/(?:^|[#&])p=(\d+)/.exec(location.hash),t=/(?:^|[#&])t=(\w+)/.exec(location.hash),s=localStorage.getItem("mushaf.tier");t=t?t[1]:(s?JSON.parse(s):"small");if(t!=="small")return;var p=m?Math.min(604,Math.max(1,+m[1])):1,l=document.createElement("link");l.rel="preload";l.as="image";l.href="../images/small/p_"+("00"+p).slice(-3)+".webp";document.head.appendChild(l)}catch(e){}})();
+</script>
 <link rel="icon" href="data:,">
 </head>
 <body>

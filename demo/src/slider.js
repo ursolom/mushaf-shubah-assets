@@ -13,7 +13,7 @@ export function createSlider(viewport, { startPage, onPage, onSelectAyah }) {
     if (b && e.pointerType === 'mouse' && e.relatedTarget?.dataset?.k !== b.dataset.k) hover(null);
   });
   viewport.addEventListener('pointerleave', () => hover(null));
-  // A tap selects, a drag does not. Embla 9 has no clickAllowed(), so measure the pointer travel ourselves.
+  // A tap selects, a drag does not. Embla 8 has no clickAllowed(), so measure the pointer travel ourselves.
   // 10px matches Embla's own drag threshold; finger jitter below that stays a tap.
   let down = null;
   viewport.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; }, true);
