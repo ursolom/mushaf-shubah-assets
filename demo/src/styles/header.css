@@ -1,0 +1,36 @@
+header{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 12px;background:var(--bar);color:#fff;
+  --ctl-bg:rgba(255,255,255,.10);--ctl-bd:rgba(255,255,255,.22);--ctl-bg-h:rgba(255,255,255,.18);--ctl-fg:#fff;--ring:#b9e3c8}
+header label{display:flex;align-items:center;gap:8px;font-size:14px;opacity:.9;white-space:nowrap}
+header input,header button,header .ico{font:inherit;font-size:15px;height:40px;box-sizing:border-box;color:var(--ctl-fg);background-color:var(--ctl-bg);border:1px solid var(--ctl-bd);border-radius:10px;padding:0 12px;margin:0;transition:background-color .15s,border-color .15s,box-shadow .15s}
+header input:hover,header button:hover,header .ico:hover{background-color:var(--ctl-bg-h)}
+header input:focus-visible,header button:focus-visible,header .ico:focus-visible{outline:0;border-color:var(--ring);box-shadow:0 0 0 3px #b9e3c855}
+header button[hidden]{display:none}
+header input{text-align:center;width:72px;-moz-appearance:textfield;appearance:textfield}
+header input#ayah{width:84px}
+header input::placeholder{color:#ffffff88}
+header input::-webkit-outer-spin-button,header input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+header button{cursor:pointer;min-width:40px;padding:0 10px;line-height:1}
+header button:active{background-color:var(--ctl-bg-h);transform:translateY(1px)}
+header .ico{display:inline-flex;align-items:center;justify-content:center;width:40px;padding:0;text-decoration:none;cursor:pointer}
+header .grp{display:flex;align-items:center;gap:6px}
+/* picker buttons (custom replacement for <select>) */
+header .pick-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:start;min-width:0;padding-inline:12px 10px}
+header .pick-btn::after{content:"";flex:none;width:12px;height:8px;background:no-repeat center/12px 8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+header .pick-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header #surah{width:200px}header #juz{width:120px}
+/* segmented control (tier) */
+.segctl{display:inline-flex;height:40px;box-sizing:border-box;border:1px solid var(--ctl-bd);border-radius:10px;background:var(--ctl-bg);padding:3px;gap:2px}
+header .segctl button{height:32px;min-width:0;border:0;border-radius:7px;background:transparent;padding:0 11px;font-size:14px;opacity:.85}
+header .segctl button:hover{background:var(--ctl-bg-h)}
+header .segctl button[aria-checked="true"]{background:rgba(255,255,255,.92);color:#1d4d36;opacity:1;font-weight:600}
+.dark header .segctl button[aria-checked="true"]{background:rgba(143,201,165,.92);color:#10231a}
+@media (max-width:700px){
+  header{position:static;padding:8px}
+  header .nav{flex:1 1 100%;justify-content:space-between}
+  header #surah{flex:1 1 55%;width:auto}header #juz{flex:1 1 35%;width:auto}
+  header .tools{flex:1 1 100%;justify-content:space-between;gap:6px}
+  header input,header button,header .ico{font-size:16px}
+  header .ayah-l span{display:none}
+  header input#ayah{width:72px}
+  header .segctl button{padding:0 9px;font-size:14px}
+}

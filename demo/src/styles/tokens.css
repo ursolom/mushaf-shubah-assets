@@ -1,0 +1,17 @@
+/* Design tokens. Light is the default, .dark on <html> overrides. */
+:root{
+  --bg:#f3f1e8;--fg:#1d2b22;--bar:#1d4d36;--accent:#1d4d36;--page-filter:none;
+  --hl-bg:rgba(224,168,0,.15);--hl-bd:rgba(176,125,0,.38);--hv-bg:rgba(46,139,87,.09);--hv-bd:rgba(46,139,87,.30);
+  --surface:rgba(255,255,255,.82);--surface-bd:rgba(29,77,54,.16);--mute:rgba(29,43,34,.6);
+  --pk-bg:rgba(250,248,239,.86);--pk-fg:#1d2b22;--pk-bd:rgba(29,77,54,.22);--pk-act:rgba(46,139,87,.14);--pk-sel:rgba(224,168,0,.20);--pk-mute:rgba(29,43,34,.6);--pk-back:rgba(20,30,24,.28);
+  --play-bg:#c99a12;--play-fg:#fff;
+  --radius:14px;--shadow:0 6px 24px rgba(0,0,0,.14);
+}
+.dark{
+  --bg:#141815;--fg:#e6e2d3;--bar:#1c231f;--accent:#8fc9a5;--page-filter:url(#appdark);
+  --hl-bg:rgba(240,200,90,.13);--hl-bd:rgba(240,200,90,.38);--hv-bg:rgba(143,201,165,.10);--hv-bd:rgba(143,201,165,.32);
+  --surface:rgba(32,40,35,.84);--surface-bd:rgba(143,201,165,.2);--mute:rgba(230,226,211,.6);
+  --pk-bg:rgba(28,35,31,.86);--pk-fg:#e6e2d3;--pk-bd:rgba(143,201,165,.26);--pk-act:rgba(143,201,165,.14);--pk-sel:rgba(240,200,90,.17);--pk-mute:rgba(230,226,211,.6);--pk-back:rgba(0,0,0,.45);
+  --play-bg:#d6a82a;--play-fg:#1a1a14;
+  --shadow:0 6px 24px rgba(0,0,0,.45);
+}

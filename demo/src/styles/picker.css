@@ -1,0 +1,29 @@
+/* custom picker + notes dialog: popover on desktop, bottom sheet on mobile */
+.pk-back{position:fixed;inset:0;z-index:30}
+.pk-back[hidden]{display:none}
+.pk{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;color:var(--pk-fg);background:var(--pk-bg);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--pk-bd);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;font-size:15px}
+.pk-h{display:none;align-items:center;justify-content:space-between;padding:12px 16px 4px}
+.pk-x{border:0;background:transparent;color:var(--pk-mute);font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+.pk-s{font:inherit;margin:8px;height:40px;box-sizing:border-box;border:1px solid var(--pk-bd);border-radius:10px;background:transparent;color:var(--pk-fg);padding:0 12px;outline:0}
+.pk-s:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.pk-l{list-style:none;margin:0;padding:4px;overflow:auto;outline:0;overscroll-behavior:contain}
+.pk-l li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:9px;cursor:pointer}
+.pk-l li small{color:var(--pk-mute);font-size:12px;direction:ltr;white-space:nowrap}
+.pk-l li.act{background:var(--pk-act)}
+.pk-l li[aria-selected="true"]{background:var(--pk-sel);font-weight:600}
+.pk-l li.act[aria-selected="true"]{box-shadow:inset 0 0 0 1px var(--pk-bd)}
+.pk-l li.empty{color:var(--pk-mute);cursor:default;justify-content:center}
+/* notes dialog */
+.notes{top:64px;left:16px;width:min(340px,92vw);max-height:70vh}
+.notes__body{padding:12px 16px 16px;overflow:auto;line-height:1.6;font-size:14px}
+.notes__body div{margin-bottom:10px}
+.notes__body b{color:var(--accent);font-size:16px}
+.notes__body small{color:#c0574a}
+.notes .pk-h{display:flex}
+@media (max-width:700px){
+  .pk-back{background:var(--pk-back)}
+  .pk{left:0 !important;right:0;top:auto !important;bottom:0;width:auto !important;max-height:72vh !important;border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
+  .pk-h{display:flex}
+  .pk-l li{padding:13px 14px;font-size:16px}
+  .notes__body{font-size:16px}
+}
