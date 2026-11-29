@@ -11,6 +11,65 @@
 Keywords: مصحف شعبة، رواية شعبة عن عاصم، صور المصحف برواية شعبة، json الآيات، حدود الآيات، إحداثيات الآيات، هامش المصحف، معاني الكلمات،
 أجزاء القرآن، quran page images, mushaf images, shu'bah, shuba, riwayat shu'bah 'an 'asim, ayah coordinates, ayah boundaries json, verse highlight, quran reader assets.
 
+## Preview | معاينة
+
+<p align="center"><img src="docs/hero.webp" alt="Demo of mushaf-shubah-assets, light and dark themes, page 44 with ayah 2:260 highlighted" width="100%"></p>
+
+**EN:** Real screenshots of the included `demo/index.html` (page 44, ayah 2:260 highlighted). The margin notes panel (هامش المصحف) sits next to the page.
+**AR:** لقطات حقيقية من صفحة العرض `demo/index.html` (صفحة ٤٤، الآية ٢:٢٦٠ مظلّلة) بالوضعين الفاتح والداكن، ولوحة هامش المصحف بجانب الصفحة.
+
+### Ayah geometry | حدود الآيات
+
+<p align="center"><img src="docs/geo.webp" alt="Page 44 with every ayah rectangle drawn from ayah_geometry.json" width="100%"></p>
+
+**EN:** The boxes are drawn from `data/ayah_geometry.json`, nothing else. Coordinates are fractions of the image, so they match every tier and screen size.
+**AR:** المستطيلات مرسومة من ملف `data/ayah_geometry.json` فقط. الإحداثيات نسب من الصورة فتناسب كل الجودات والشاشات.
+
+### Three sizes | ثلاث جودات
+
+<p align="center"><img src="docs/tiers.webp" alt="Same region of page 44 in small, high and xl" width="100%"></p>
+
+**EN:** Same region of page 44 from `small`, `high` and `xl`. Start with `small`, load `high` or `xl` when the reader zooms.
+**AR:** نفس الجزء من صفحة ٤٤ بالجودات `small` و`high` و`xl`. ابدأ بـ `small` وحمّل الأعلى عند التكبير.
+
+### Mobile and margin notes | الجوال وهامش المصحف
+
+<p align="center"><img src="docs/mobile.webp" alt="Mobile demo with the margin notes bottom sheet, light and dark" width="70%"></p>
+
+**EN:** On a narrow screen the page fills the width and the margin notes open as a bottom sheet (`#sheet=1` opens it).
+**AR:** على الجوال تملأ الصفحة العرض وتُفتح ملاحظات الهامش كلوحة سفلية (`#sheet=1` لفتحها).
+
+### How a tap becomes a highlighted ayah | كيف تتحول اللمسة إلى آية مظللة
+
+**EN:** Three steps, drawn with real data from page 44. **AR:** ثلاث خطوات برسم حقيقي من بيانات صفحة ٤٤.
+
+<p align="center"><img src="docs/step1_tap.webp" alt="Step 1 to 3: tap as fractions, test each seg, read surah and ayah" width="100%"></p>
+
+1. **EN:** Turn the tap into fractions of the image. **AR:** حوّل اللمسة إلى نسبة من الصورة.
+2. **EN:** Find the seg of the page that contains the point (`x0 <= x <= x1 && y0 <= y <= y1`). **AR:** ابحث عن المستطيل الذي يحوي النقطة.
+3. **EN:** That seg carries `s` and `a`; draw every seg of that ayah. **AR:** المستطيل يحمل رقم السورة والآية، فظلّل كل مستطيلات الآية.
+
+<p align="center"><img src="docs/step2_segs.webp" alt="An ayah on several lines is several rectangles" width="100%"></p>
+
+**EN:** An ayah on several lines is stored as one rectangle per line. **AR:** الآية على عدة أسطر تُخزَّن كمستطيل لكل سطر.
+
+<p align="center"><img src="docs/step3_audio.webp" alt="From surah and ayah to the start and end time of the audio clip" width="100%"></p>
+
+**EN:** Optional audio: `data/ayah_timings_deeban.json` gives start and end in ms for each ayah (audio is not in this repo). **AR:** اختياري: ملف التوقيت يعطي بداية ونهاية كل آية بالمللي ثانية (الصوت غير مضمّن).
+
+## What you can build with it | ماذا تبني بها
+
+- **EN:** A page reader: swipe between 604 pages, jump by page, surah or juz (`data/pages.json`, `surahs.json`, `juz.json`).
+- **EN:** Tap or hover to highlight an ayah (`ayah_geometry.json`), light and dark theme (the demo shows both).
+- **EN:** Show the printed margin notes beside the page (`margin_notes.json`). 3 notes are listed in `needs_review.json` and must not be shown as text.
+- **EN:** Play an ayah from your own audio: you only need start and end times per ayah (`ayah_timings_deeban.json` is one example, audio not included).
+- **EN:** Feed the data to an AI assistant: `LLM.md` has the rules and ready prompts.
+- **AR:** قارئ صفحات: تنقّل بين ٦٠٤ صفحة بالسحب أو بالصفحة أو السورة أو الجزء.
+- **AR:** تظليل الآية بالنقر أو التمرير، ووضع فاتح وداكن (كما في صفحة العرض).
+- **AR:** عرض ملاحظات هامش المصحف بجانب الصفحة، مع إبقاء الملاحظات الثلاث في `needs_review.json` خارج العرض النصي.
+- **AR:** تشغيل الآية بصوتك أنت: يكفي وقت البداية والنهاية لكل آية (الصوت غير مضمّن).
+- **AR:** تغذية مساعد ذكاء اصطناعي بالبيانات: `LLM.md` فيه القواعد وأوامر جاهزة.
+
 ## What is in the repo
 
 ```
@@ -27,6 +86,7 @@ data/ayah_timings_deeban.json           optional: ayah start/end in ms for one r
 manifest.json                           per tier: bytes, sha256, width, height of every image
 SHA256SUMS                              sha256 of every file in the repo
 demo/index.html                         one-file demo, plain JS
+docs/*.webp                             screenshots used in this README (not part of the data)
 LLM.md                                  instructions and ready prompts for an AI assistant
 ```
 
