@@ -2,6 +2,7 @@
 import { data, state } from './state.js';
 import { ayahOrder } from './geometry.js';
 import { AR } from './text.js';
+import { getPref, setPref } from './prefs.js';
 import { playAyah, pause, resume, hasClip, cycleSpeed, onAudioState, isPlaying } from './audio.js';
 
 const $ = id => document.getElementById(id);
@@ -26,7 +27,12 @@ export function initPlayer(select) {
   };
   $('p-rate').onclick = () => { $('p-rate').textContent = cycleSpeed() + 'x'; };
 
-  onAudioState(({ playing, error }) => {
+  const cont = $('p-cont');
+  cont.setAttribute('aria-pressed', String(getPref('continue', true)));
+  cont.onclick = () => { const on = cont.getAttribute('aria-pressed') !== 'true'; cont.setAttribute('aria-pressed', String(on)); setPref('continue', on); };
+
+  onAudioState(({ playing, error, ended }) => {
+    if (ended && cont.getAttribute('aria-pressed') === 'true') step(1); // keep going with the next ayah
     $('p-play').classList.toggle('is-playing', playing);
     $('p-play').setAttribute('aria-label', playing ? 'إيقاف' : 'تشغيل');
     if (error) $('p-sub').textContent = error;

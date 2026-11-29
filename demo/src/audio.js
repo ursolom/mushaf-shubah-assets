@@ -6,7 +6,7 @@ const audio = new Audio(); audio.preload = 'auto';
 const surahUrl = s => `https://cdn.mp3quran.net/audio/ahmad-deeban/r2/${String(s).padStart(3, '0')}.mp3`;
 let current = null, loadedSurah = null, speed = 0, listener = () => {};
 
-/** `fn({ playing, error })` is called whenever playback state changes. */
+/** `fn({ playing, error, ended })` is called whenever playback state changes; `ended` = the ayah clip reached its end. */
 export const onAudioState = fn => { listener = fn; };
 export const isPlaying = () => !audio.paused;
 
@@ -26,4 +26,6 @@ export function cycleSpeed() { speed = (speed + 1) % SPEEDS.length; audio.playba
 
 audio.onplay = () => listener({ playing: true });
 audio.onpause = () => listener({ playing: false });
-audio.ontimeupdate = () => { if (current && audio.currentTime >= current.end) { audio.pause(); current = null; } };
+audio.ontimeupdate = () => {
+  if (current && audio.currentTime >= current.end) { audio.pause(); current = null; listener({ playing: false, ended: true }); }
+};
