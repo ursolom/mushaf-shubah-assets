@@ -100,5 +100,22 @@ await viewport(500, 844, true); await step('p2 after swipe and resize 500');
 await evaluate('document.querySelector("#tier [data-v=high]").click()'); await step('p2 tier high');
 await evaluate('document.querySelector("#tier [data-v=small]").click()'); await step('p2 tier small');
 
+// tap vs swipe on an ayah: a tap (with finger jitter up to 8 px) selects, a real swipe turns the page and selects nothing
+await viewport(390, 844, true);
+const tapTarget = () => evaluate(`(() => { const b = [...document.querySelectorAll('.hl')].find(e => { const r = e.getBoundingClientRect(); return r.top > 200 && r.bottom < innerHeight - 200 && r.width > 80 && r.left > 0 && r.right < innerWidth && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === e; }); const r = b.getBoundingClientRect(); return JSON.stringify([r.x + r.width / 2, r.y + r.height / 2, b.dataset.k]); })()`).then(JSON.parse);
+const selected = () => evaluate('document.querySelector(".hl.on")?.dataset.k || ""');
+await send('Page.navigate', { url: base + '#p=44&d=0&t=small' }); await sleep(1500);
+for (const jitter of [0, 4, 8]) {
+  await send('Page.reload'); await sleep(1500);
+  const [tx, ty, k] = await tapTarget();
+  await touch('touchStart', tx, ty); if (jitter) { await touch('touchMove', tx + jitter / 2, ty + 1); await touch('touchMove', tx + jitter, ty - 1); } await sleep(60); await touch('touchEnd', 0, 0); await sleep(400);
+  const got = await selected();
+  if (got !== k) { failed++; console.log('FAIL tap with', jitter, 'px jitter selected', JSON.stringify(got), 'wanted', k); } else console.log('ok   tap with', jitter, 'px jitter selects', k);
+}
+await send('Page.reload'); await sleep(1500);
+{ const [tx, ty] = await tapTarget(); await touch('touchStart', tx + 60, ty); for (let i = 1; i <= 8; i++) { await touch('touchMove', tx + 60 - 18 * i, ty); await sleep(16); } await touch('touchEnd', 0, 0); await sleep(900);
+  const pg = await evaluate('document.getElementById("page").value'), sel = await selected();
+  if (pg === '44' || sel) { failed++; console.log('FAIL swipe over an ayah: page', pg, 'selected', JSON.stringify(sel)); } else console.log('ok   swipe over an ayah turns the page, selects nothing'); }
+
 console.log(failed ? `${failed} of ${n} checks FAILED` : `all ${n} checks passed`);
 chrome.kill(); server.close(); process.exit(failed ? 1 : 0);
