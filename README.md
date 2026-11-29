@@ -6,6 +6,8 @@
 **EN:** 604 Quran page images (Shu'bah 'an 'Asim, as named by the scan source) in three sizes, with a JSON file that gives the rectangles of every ayah on its page
 (6236 ayahs), the printed margin notes (هامش المصحف: word + meaning), juz and surah data, a sha256 manifest and a small Vite demo. The data and images are plain static files; only the demo needs `npm`.
 
+**Live demo | العرض المباشر:** https://mushaf-shubah-assets.vercel.app/demo/
+
 > Licence: the publishing rights of the scan are not verified here. Check them before you reuse or redistribute the images.
 
 Keywords: مصحف شعبة، رواية شعبة عن عاصم، صور المصحف برواية شعبة، json الآيات، حدود الآيات، إحداثيات الآيات، هامش المصحف، معاني الكلمات،
