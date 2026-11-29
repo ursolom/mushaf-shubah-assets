@@ -4,7 +4,7 @@
 وملف هامش المصحف (الكلمات ومعانيها وأحكام القراءة المكتوبة على جانب الصفحة)، وبيانات الأجزاء والسور، وملف تحقق sha256، وصفحة تجريبية بسيطة.
 
 **EN:** 604 Quran page images (Shu'bah 'an 'Asim, as named by the scan source) in three sizes, with a JSON file that gives the rectangles of every ayah on its page
-(6236 ayahs), the printed margin notes (هامش المصحف: word + meaning), juz and surah data, a sha256 manifest and a one-file demo. Static files only, no build step.
+(6236 ayahs), the printed margin notes (هامش المصحف: word + meaning), juz and surah data, a sha256 manifest and a small Vite demo. The data and images are plain static files; only the demo needs `npm`.
 
 > Licence: the publishing rights of the scan are not verified here. Check them before you reuse or redistribute the images.
 
@@ -85,7 +85,9 @@ data/juz.json                           juz -> first and last page
 data/ayah_timings_deeban.json           optional: ayah start/end in ms for one reciter (audio is NOT in this repo)
 manifest.json                           per tier: bytes, sha256, width, height of every image
 SHA256SUMS                              sha256 of every file in the repo
-demo/index.html                         one-file demo, plain JS
+demo/                                   Vite demo (index.html + src/ modules + styles/)
+test/                                   vitest tests for the demo's geometry logic
+package.json, vite.config.js, vercel.json   demo build and deploy config
 docs/*.webp                             screenshots used in this README (not part of the data)
 LLM.md                                  instructions and ready prompts for an AI assistant
 ```
@@ -96,14 +98,41 @@ Image path rule: `images/<tier>/p_<NNN>.webp` with the page number padded to 3 d
 
 ## Use
 
-Serve the folder over http (browsers block `fetch` from `file://`). Any static host works:
+The data and images are static files: copy them anywhere, or read them over http. To run the demo:
 
 ```
-python3 -m http.server 8000
+npm install
+npm run dev        # http://localhost:5173/demo/ (reads data/ and images/ straight from the repo)
+npm run build      # writes dist/ (see below)
+npm run preview    # serves dist/
+npm test           # vitest: geometry and lookup logic
 ```
-Open `http://localhost:8000/demo/index.html`. URL hash options: `#p=44&t=high&a=2:260` (page, tier, ayah `surah:ayah`), `#d=1` for dark.
-The demo: shows a page at a tier, swipes between pages, shows an ayah box on hover or tap, lists the margin notes, jumps by page, surah or juz,
-and plays the tapped ayah with one reciter (streamed from a third-party server, see below).
+Needs Node 20.19 or newer. URL hash options: `#p=44&t=high&a=2:260` (page, tier, ayah `surah:ayah`), `#d=1` for dark.
+The demo: pages are slides in a swipe carousel (Embla, RTL like a mushaf; only the current page and its neighbours are loaded), hover or tap marks the whole ayah as one joined block,
+margin notes, jump by page, surah (searchable) or juz with custom pickers (no native select), a tier switch, and a floating player for one reciter (streamed from a third-party server, see below).
+Dark and light themes. A GitHub link sits in the header.
+
+**Build output.** `dist/` holds the demo, `data/`, `manifest.json` and `images/small` only: about 615 files, 47 MB. The `high` and `xl` tiers (about 300 MB) are not copied;
+the built demo loads them from `raw.githubusercontent.com`. To ship every tier inside `dist/`, run `ALL_IMAGES=1 npm run build`.
+
+**Deploy on Vercel.** Framework Preset `Vite`, Build Command `npm run build`, Output Directory `dist`, Install Command `npm ci` (all set in `vercel.json`). `/` redirects to `/demo/`.
+
+**Demo layout.**
+```
+demo/index.html        markup
+demo/src/main.js       start-up and the single show(page, ayah) entry point
+demo/src/state.js      shared state and loaded data
+demo/src/data.js       fetch JSON, image URLs per tier
+demo/src/geometry.js   pure logic: join line boxes, find ayah page, reading order (tested)
+demo/src/text.js       Arabic digits and search normalisation (tested)
+demo/src/render.js     lazy page slides, ayah boxes, selected and hover state
+demo/src/slider.js     Embla carousel, hover and tap on the boxes, arrow keys
+demo/src/picker.js     custom popover / bottom-sheet picker (keyboard accessible)
+demo/src/controls.js   surah, juz and tier controls
+demo/src/player.js     floating audio footer      demo/src/audio.js  clip playback
+demo/src/notes.js      margin notes dialog        demo/src/theme.js  light and dark
+demo/src/styles/       tokens.css (design tokens) + one file per component
+```
 
 Check the files: `sha256sum -c SHA256SUMS` (all lines must say OK).
 

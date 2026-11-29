@@ -20,7 +20,7 @@ Read `README.md` for the file list. This file gives the rules and ready prompts.
 
 ## Deploy on a static host
 1. Copy the repo (or only `images/small`, `manifest.json`, `data/`, `demo/`) to any static host (nginx, Caddy, GitHub Pages, S3, Cloudflare Pages). No server code is needed.
-2. Test locally first: `python3 -m http.server 8000` in the repo root, open `http://localhost:8000/demo/index.html`.
+2. Test locally first: `npm install && npm run dev` in the repo root, open `http://localhost:5173/demo/` (the data and images themselves need no build: any static server works).
 3. Serve `.webp` as `image/webp` and `.json` as `application/json`. Turn on gzip/brotli for JSON only (webp is already compressed). Set long cache headers for `images/` (files never change, or use the sha256 in the URL).
 4. If the page and the files are on different origins, send `Access-Control-Allow-Origin: *` for `data/*.json` and `manifest.json`.
 5. Load `small` first; load `high` / `xl` when the user zooms.
